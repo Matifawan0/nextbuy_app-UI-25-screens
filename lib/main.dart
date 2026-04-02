@@ -19,6 +19,7 @@ void main() async {
   );
   await Future.delayed(const Duration(seconds: 2));
   FlutterNativeSplash.remove();
+
   final SharedPreferences prefs = await SharedPreferences.getInstance();
   final bool hasSeenOnboarding = prefs.getBool('hasSeenOnboarding') ?? false;
 
@@ -28,6 +29,10 @@ void main() async {
       title: "Application",
       initialRoute: hasSeenOnboarding ? Routes.home : Routes.onboarding,
       getPages: AppPages.pages,
+      builder: (context, child) {
+        // <-- This wraps ALL pages in SafeArea globally
+        return SafeArea(child: child!);
+      },
       initialBinding: BindingsBuilder(() {
         Get.put<AuthService>(AuthService());
         Get.put<HomeController>(HomeController(Get.find<AuthService>()));
